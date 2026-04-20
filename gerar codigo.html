@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>GERADOR UNITV · 5 MINUTOS</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+        body {
+            /* Fundo preto com vermelho - gradiente profissional */
+            background: radial-gradient(circle at 30% 10%, #1a0000 0%, #000000 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+            padding: 20px;
+            position: relative;
+        }
+        /* Detalhe vermelho sutil nas bordas */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff0000, #990000, #ff0000);
+            z-index: 100;
+        }
+        .card {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 64px;
+            padding: 28px 24px 38px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,0,0,0.2);
+            border: 1px solid rgba(255,0,0,0.3);
+            text-align: center;
+        }
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ff3333, #cc0000);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: #cc0000;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 4px 10px;
+            border-radius: 100px;
+            letter-spacing: 0;
+            box-shadow: 0 0 8px rgba(255,0,0,0.5);
+        }
+        .sub {
+            color: #ff9999;
+            font-size: 0.85rem;
+            border-bottom: 1px dashed #990000;
+            display: inline-block;
+            padding-bottom: 6px;
+            margin-bottom: 24px;
+        }
+        .timer-box {
+            background: #000000aa;
+            border-radius: 48px;
+            padding: 12px 16px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            border: 1px solid #990000;
+        }
+        .timer-label {
+            color: #ffaaaa;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .countdown {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.1rem;
+            font-weight: 800;
+            background: #0a0000;
+            padding: 4px 20px;
+            border-radius: 60px;
+            color: #ff4444;
+            letter-spacing: 3px;
+            box-shadow: inset 0 0 6px #00000044, 0 2px 4px rgba(0,0,0,0.3);
+            border: 1px solid #cc0000;
+        }
+        .codigo-container {
+            background: #0a0000;
+            border-radius: 48px;
+            padding: 16px 12px;
+            margin: 20px 0;
+            border: 1px solid #ff0000aa;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+        .codigo {
+            font-family: 'JetBrains Mono', 'Courier New', monospace;
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            color: #ff6666;
+            word-break: break-all;
+            background: #000000;
+            padding: 16px 12px;
+            border-radius: 40px;
+            text-shadow: 0 0 6px #ff0000;
+        }
+        button {
+            background: linear-gradient(95deg, #cc0000, #990000);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.15s linear;
+            margin: 10px 6px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            font-weight: 800;
+        }
+        button:active {
+            transform: scale(0.96);
+            background: linear-gradient(95deg, #aa0000, #770000);
+        }
+        .copy-btn {
+            background: #2a1a1a;
+            color: #ffaaaa;
+            box-shadow: none;
+            border: 1px solid #990000;
+        }
+        .copy-btn:active {
+            background: #1e0c0c;
+        }
+        .info {
+            background: #1a0505;
+            border-radius: 28px;
+            padding: 12px;
+            margin-top: 18px;
+            font-size: 0.75rem;
+            color: #ffaaaa;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            border: 1px solid #990000;
+        }
+        .footer {
+            font-size: 0.7rem;
+            margin-top: 24px;
+            color: #aa5555;
+        }
+        @media (max-width: 500px) {
+            .card { padding: 20px 16px 30px; }
+            .codigo { font-size: 1.4rem; letter-spacing: 2px; }
+            .countdown { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>
+        🔐 GHOSTFACE ACTIVATOR
+        <span class="badge">5 MIN</span>
+    </h1>
+    <div class="sub">⚡ código sincronizado com app modificado</div>
+
+    <div class="timer-box">
+        <span class="timer-label">⏱️ Próxima renovação</span>
+        <span class="countdown" id="countdown">05:00</span>
+    </div>
+
+    <div class="codigo-container">
+        <div style="font-size: 0.8rem; letter-spacing: 1px; margin-bottom: 8px; color: #ff9999;">🔑 CÓDIGO ATIVO (válido 5min)</div>
+        <div class="codigo" id="codigoValor">00000000000</div>
+    </div>
+
+    <div>
+        <button id="btnCopiar">📋 COPIAR CÓDIGO</button>
+        <button id="btnAtualizar">🔄 ATUALIZAR AGORA</button>
+    </div>
+
+    <div class="info">
+        <span>✅ Compatível com UNITV modificado (5 min)</span>
+        <span>🔢 11 dígitos numéricos</span>
+    </div>
+    <div class="footer">
+        * O código muda automaticamente a cada 5 minutos<br>
+        * Mesmo código será aceito pelo app durante todo o intervalo
+    </div>
+</div>
+
+<script>
+    const MULTIPLICADOR = 987654321;
+    const MODULO = 100000000000;
+
+    function gerarCodigo() {
+        const agoraEmSegundos = Math.floor(Date.now() / 1000);
+        const intervalo = Math.floor(agoraEmSegundos / 300);
+        let codigo = (intervalo * MULTIPLICADOR) % MODULO;
+        return codigo.toString().padStart(11, '0');
+    }
+
+    function atualizarCodigo() {
+        const codigo = gerarCodigo();
+        document.getElementById('codigoValor').innerText = codigo;
+        return codigo;
+    }
+
+    function atualizarContador() {
+        const agora = Math.floor(Date.now() / 1000);
+        const segundosRestantes = 300 - (agora % 300);
+        const minutos = Math.floor(segundosRestantes / 60);
+        const segundos = segundosRestantes % 60;
+        document.getElementById('countdown').innerText = `${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+        if (segundosRestantes <= 1) atualizarCodigo();
+    }
+
+    async function copiarCodigo() {
+        const codigo = document.getElementById('codigoValor').innerText;
+        try {
+            await navigator.clipboard.writeText(codigo);
+            const btn = document.getElementById('btnCopiar');
+            const original = btn.innerText;
+            btn.innerText = '✅ COPIADO!';
+            setTimeout(() => btn.innerText = original, 1500);
+        } catch (err) {
+            alert('Copie manualmente: ' + codigo);
+        }
+    }
+
+    document.getElementById('btnCopiar').addEventListener('click', copiarCodigo);
+    document.getElementById('btnAtualizar').addEventListener('click', () => {
+        atualizarCodigo();
+        atualizarContador();
+        if (navigator.vibrate) navigator.vibrate(50);
+    });
+
+    setInterval(atualizarContador, 1000);
+    setInterval(atualizarCodigo, 5000);
+    atualizarCodigo();
+    atualizarContador();
+</script>
+</body>
+</html>
